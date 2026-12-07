@@ -10,6 +10,23 @@ services:
       - "5432:5432"
     volumes:
       - todo-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todo -d tododb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    container_name: todo-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=tododb;Username=todo;Password=todo_dev_password"
+    ports:
+      - "5080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   todo-data:
