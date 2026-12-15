@@ -4,7 +4,7 @@ services:
     container_name: todo-db
     environment:
       POSTGRES_USER: todo
-      POSTGRES_PASSWORD: todo_dev_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the .env file}
       POSTGRES_DB: tododb
     ports:
       - "5432:5432"
@@ -21,7 +21,7 @@ services:
     container_name: todo-api
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=tododb;Username=todo;Password=todo_dev_password"
+      ConnectionStrings__DefaultConnection: "Host=db;Port=5432;Database=tododb;Username=todo;Password=${POSTGRES_PASSWORD}"
     ports:
       - "5080:8080"
     depends_on:
